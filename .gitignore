@@ -1,0 +1,78 @@
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+*.VC.db
+*.VC.VC.opendb
+*.aps
+*.filters
+*.user
+*.suo
+*.csproj.user
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# User-specific configurations
+*.local.xml
+userprefs.xml
+
+# NuGet Packages
+*.nupkg
+packages/
+NuGet.exe
+NuGet.CommandLine.*
+
+# ASP.NET Core
+bin/
+obj/
+appsettings.Production.json
+appsettings.Staging.json
+
+# Log files
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Production builds
+build/
+dist/
+public/dist/
+
+# Environment specific settings
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
