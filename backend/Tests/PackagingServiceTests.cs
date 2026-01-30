@@ -106,4 +106,45 @@ public class PackagingServiceTests
         result.IsSuccess.Should().BeFalse();
         result.ErrorMessage.Should().Contain("无法用现有包装规格满足");
     }
+
+    [Fact]
+    public void CalculateOptimalPackages_WithExactMatch_ShouldReturnSinglePackage()
+    {
+        // Arrange
+        var productCode = ProductCode.Create("CE");
+        var quantity = 5;
+        var packages = new[] { PackageOption.Create(ProductCode.Create("CE"), 5, Money.Create(20)) };
+
+        // Act
+        var result = _packagingService.CalculateOptimalPackages(productCode, quantity, packages);
+
+        // Assert
+        result.IsSuccess.Should().BeTrue();
+        result.Allocations.Should().HaveCount(1);
+        result.TotalPackages.Should().Be(1);
+        var allocation = result.Allocations.First();
+        allocation.Package.Size.Should().Be(5);
+        allocation.Count.Should().Be(1);
+    }
+
+    [Fact]
+    public void CalculateOptimalPackages_WithManyPackages_ShouldOptimizeCorrectly()
+    {
+        // Arrange
+        var productCode = ProductCode.Create("HM");
+        var quantity = 23;
+        var packages = new[]
+        {
+            PackageOption.Create(ProductCode.Create("HM"), 3, Money.Create(12)),
+            PackageOption.Create(ProductCode.Create("HM"), 5, Money.Create(18)),
+            PackageOption.Create(ProductCode.Create("HM"), 9, Money.Create(27))
+        };
+
+        // Act
+        var result = _packagingService.CalculateOptimalPackages(productCode, quantity, packages);
+
+        // Assert
+        result.IsSuccess.Should().BeTrue();
+        result.TotalPackages.Should().BeLessOrEqualTo(5); // 应该能找到不超过5个包裹的解
+    }
 }

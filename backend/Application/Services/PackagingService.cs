@@ -52,28 +52,24 @@ public class PackagingService : IPackagingStrategy
         if (dp[quantity] == int.MaxValue)
             return PackagingResult.Failure($"无法用现有包装规格满足 {quantity} 件的需求");
 
-        // 回溯构造解
-        var allocations = new List<PackageAllocation>();
+        // 回溯构造解 - 优化版本
+        var allocationDict = new Dictionary<int, int>();
         var remaining = quantity;
         
         while (remaining > 0)
         {
             var packageSize = parent[remaining];
-            var package = packages.First(p => p.Size == packageSize);
-            
-            var existingAllocation = allocations.FirstOrDefault(a => a.Package.Size == packageSize);
-            if (existingAllocation != null)
-            {
-                allocations.Remove(existingAllocation);
-                allocations.Add(existingAllocation with { Count = existingAllocation.Count + 1 });
-            }
-            else
-            {
-                allocations.Add(new PackageAllocation { Package = package, Count = 1 });
-            }
-            
+            allocationDict[packageSize] = allocationDict.GetValueOrDefault(packageSize, 0) + 1;
             remaining -= packageSize;
         }
+
+        // 构造最终结果
+        var allocations = allocationDict.Select(kvp => 
+            new PackageAllocation 
+            { 
+                Package = packages.First(p => p.Size == kvp.Key), 
+                Count = kvp.Value 
+            }).ToList();
 
         return PackagingResult.Success(allocations);
     }

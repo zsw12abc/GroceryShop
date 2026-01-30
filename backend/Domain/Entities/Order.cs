@@ -52,9 +52,9 @@ public class Order
 /// </summary>
 public record OrderItem
 {
-    public ProductCode ProductCode { get; init; }
-    public int Quantity { get; init; }
-    public Money UnitPrice { get; init; }
+    public required ProductCode ProductCode { get; init; }
+    public required int Quantity { get; init; }
+    public required Money UnitPrice { get; init; }
     public Money TotalPrice => Money.Create(UnitPrice.Amount * Quantity, UnitPrice.Currency);
 }
 
@@ -63,6 +63,6 @@ public record OrderItem
 /// </summary>
 public record PackageAllocation
 {
-    public PackageOption Package { get; init; }
-    public int Count { get; init; }
+    public required PackageOption Package { get; init; }
+    public required int Count { get; init; }
 }
