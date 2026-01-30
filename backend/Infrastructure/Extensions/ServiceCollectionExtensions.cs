@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using TianJi.Application.Handlers;
 using TianJi.Application.Services;
 using TianJi.Domain.Services;
 
@@ -15,7 +16,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IPackagingStrategy, PackagingService>();
         
         // 注册应用服务
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ServiceCollectionExtensions).Assembly));
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateOrderCommandHandler>());
         
         return services;
     }
