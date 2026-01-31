@@ -64,7 +64,7 @@ public class OrdersController : ControllerBase
 }
 
 /// <summary>
-/// 创建订单请求DTO
+/// Create order request DTO
 /// </summary>
 public record CreateOrderRequest
 {
@@ -72,7 +72,7 @@ public record CreateOrderRequest
 }
 
 /// <summary>
-/// 订单项请求DTO
+/// Order item request DTO
 /// </summary>
 public record OrderItemRequest
 {

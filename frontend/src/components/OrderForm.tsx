@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useProducts, useCreateOrder } from '../hooks/useOrder';
 import type { OrderItem } from '../services/api';
 import PackageResult from './PackageResult';
+import { Form, Button, Card, Alert, Spinner, Row, Col } from 'react-bootstrap';
 
 export default function OrderForm() {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([
@@ -27,11 +28,11 @@ export default function OrderForm() {
     const newItems = [...orderItems];
     newItems[index] = { ...newItems[index], [field]: value };
     
-    // 自动设置单价
+    // Auto-set unit price
     if (field === 'productCode' && products) {
       const product = products.find(p => p.code === value);
       if (product && product.packages.length > 0) {
-        // 使用最小包装的价格作为单价
+        // Use price of smallest package as unit price
         const minPackage = product.packages.reduce((min, pkg) => 
           pkg.size < min.size ? pkg : min
         );
@@ -45,13 +46,13 @@ export default function OrderForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // 过滤掉无效的订单项
+    // Filter out invalid order items
     const validItems = orderItems.filter(item => 
       item.productCode && item.quantity > 0
     );
 
     if (validItems.length === 0) {
-      alert('请至少添加一个有效的订单项');
+      alert('Please add at least one valid order item');
       return;
     }
 
@@ -60,127 +61,163 @@ export default function OrderForm() {
         items: validItems
       });
     } catch (error) {
-      console.error('创建订单失败:', error);
+      console.error('Failed to create order:', error);
     }
   };
 
   if (productsLoading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <div className="text-center py-5">
+        <Spinner animation="border" variant="primary" className="mb-3" />
+        <p className="text-muted">Loading product data...</p>
       </div>
     );
   }
 
   if (productsError) {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-        <p className="text-red-800">加载产品数据失败: {productsError.message}</p>
-      </div>
+      <Alert variant="danger" className="text-center">
+        <i className="bi bi-exclamation-triangle-fill me-2"></i>
+        Failed to load product data: {productsError.message}
+      </Alert>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-800">订单详情</h2>
+    <Card className="border-0 shadow-sm mb-4">
+      <Card.Body>
+        <Form onSubmit={handleSubmit}>
+          <div className="mb-4">
+            <h3 className="card-title mb-4">
+              <i className="bi bi-cart-check me-2 text-primary"></i>
+              Order Details
+            </h3>
           
           {orderItems.map((item, index) => (
-            <div key={index} className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 bg-gray-50 rounded-lg">
-              <div className="md:col-span-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  产品 *
-                </label>
-                <select
-                  value={item.productCode}
-                  onChange={(e) => handleItemChange(index, 'productCode', e.target.value)}
-                  className="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-                  required
-                >
-                  <option value="">请选择产品</option>
-                  {products?.map(product => (
-                    <option key={product.code} value={product.code}>
-                      {product.name} ({product.code})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              
-              <div className="md:col-span-3">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  数量 *
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  value={item.quantity}
-                  onChange={(e) => handleItemChange(index, 'quantity', parseInt(e.target.value) || 0)}
-                  className="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-                  required
-                />
-              </div>
-              
-              <div className="md:col-span-3">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  单价
-                </label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  value={item.unitPrice}
-                  readOnly
-                  className="w-full rounded-md border-gray-300 bg-gray-100 shadow-sm"
-                />
-              </div>
-              
-              <div className="md:col-span-2 flex items-end">
-                <button
-                  type="button"
-                  onClick={() => handleRemoveItem(index)}
-                  disabled={orderItems.length <= 1}
-                  className="w-full px-3 py-2 bg-red-100 text-red-700 rounded-md hover:bg-red-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  删除
-                </button>
-              </div>
-            </div>
+            <Card key={index} className="mb-3 border-start border-4 border-start-primary shadow-sm">
+              <Card.Body>
+                <Row className="align-items-end">
+                  <Col md={4} className="mb-3">
+                    <Form.Group>
+                      <Form.Label className="fw-medium">
+                        <i className="bi bi-box me-1"></i>
+                        Product *
+                      </Form.Label>
+                      <Form.Select
+                        value={item.productCode}
+                        onChange={(e) => handleItemChange(index, 'productCode', e.target.value)}
+                        required
+                      >
+                        <option value="">Select Product</option>
+                        {products?.map(product => (
+                          <option key={product.code} value={product.code}>
+                            {product.name} ({product.code})
+                          </option>
+                        ))}
+                      </Form.Select>
+                    </Form.Group>
+                  </Col>
+                  
+                  <Col md={3} className="mb-3">
+                    <Form.Group>
+                      <Form.Label className="fw-medium">
+                        <i className="bi bi-hash me-1"></i>
+                        Quantity *
+                      </Form.Label>
+                      <Form.Control
+                        type="number"
+                        min="1"
+                        value={item.quantity}
+                        onChange={(e) => handleItemChange(index, 'quantity', parseInt(e.target.value) || 0)}
+                        required
+                      />
+                    </Form.Group>
+                  </Col>
+                  
+                  <Col md={3} className="mb-3">
+                    <Form.Group>
+                      <Form.Label className="fw-medium">
+                        <i className="bi bi-currency-dollar me-1"></i>
+                        Unit Price
+                      </Form.Label>
+                      <Form.Control
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={item.unitPrice}
+                        readOnly
+                        plaintext
+                      />
+                    </Form.Group>
+                  </Col>
+                  
+                  <Col md={2} className="mb-3">
+                    <Button
+                      variant="outline-danger"
+                      onClick={() => handleRemoveItem(index)}
+                      disabled={orderItems.length <= 1}
+                      className="w-100"
+                    >
+                      <i className="bi bi-trash"></i>
+                    </Button>
+                  </Col>
+                </Row>
+              </Card.Body>
+            </Card>
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
+        <div className="d-flex flex-column flex-md-row gap-3 mt-4">
+          <Button
+            variant="success"
             onClick={handleAddItem}
-            className="px-4 py-2 bg-green-100 text-green-700 rounded-md hover:bg-green-200 transition-colors"
+            className="flex-fill"
           >
-            + 添加产品
-          </button>
+            <i className="bi bi-plus-circle me-2"></i>
+            Add Product
+          </Button>
           
-          <button
+          <Button
+            variant="primary"
             type="submit"
             disabled={createOrderMutation.isPending}
-            className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex-fill"
           >
-            {createOrderMutation.isPending ? '计算中...' : '计算最优包装'}
-          </button>
+            {createOrderMutation.isPending ? (
+              <>
+                <Spinner
+                  as="span"
+                  animation="border"
+                  size="sm"
+                  role="status"
+                  aria-hidden="true"
+                  className="me-2"
+                />
+                Calculating...
+              </>
+            ) : (
+              <>
+                <i className="bi bi-calculator me-2"></i>
+                Calculate Optimal Packaging
+              </>
+            )}
+          </Button>
         </div>
-      </form>
+      </Form>
 
       {createOrderMutation.isSuccess && (
-        <div className="mt-8">
+        <div className="mt-5 pt-4 border-top">
           <PackageResult result={createOrderMutation.data} />
         </div>
       )}
 
       {createOrderMutation.isError && (
-        <div className="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
-          <p className="text-red-800">
-            订单计算失败: {(createOrderMutation.error as Error)?.message || '未知错误'}
-          </p>
-        </div>
+        <Alert variant="danger" className="mt-4 mb-0">
+          <i className="bi bi-exclamation-triangle-fill me-2"></i>
+          Order calculation failed: {(createOrderMutation.error as Error)?.message || 'Unknown error'}
+        </Alert>
       )}
-    </div>
-  );
+    </Card.Body>
+  </Card>
+);
 }

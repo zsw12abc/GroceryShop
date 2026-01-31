@@ -16,7 +16,7 @@ public class ProductsController : ControllerBase
     }
 
     /// <summary>
-    /// 获取所有产品及包装选项
+    /// Get all products and packaging options
     /// </summary>
     [HttpGet]
     public IActionResult GetProducts()
@@ -26,7 +26,7 @@ public class ProductsController : ControllerBase
             new 
             { 
                 Code = "CE", 
-                Name = "洗发水", 
+                Name = "Shampoo", 
                 Packages = new[] 
                 { 
                     new { Size = 3, Price = 15.00m },
@@ -37,7 +37,7 @@ public class ProductsController : ControllerBase
             new 
             { 
                 Code = "HM", 
-                Name = "护发素", 
+                Name = "Conditioner", 
                 Packages = new[] 
                 { 
                     new { Size = 3, Price = 12.00m },

@@ -17,47 +17,60 @@ export default function PackageResult({ result }: PackageResultProps) {
   }, {} as Record<string, typeof packageAllocations>);
 
   return (
-    <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-      <h3 className="text-xl font-semibold text-green-800 mb-4">
-        📦 最优包装方案
-      </h3>
+    <Card className="border-success border-2 shadow-lg">
+      <Card.Header className="bg-success text-white py-3">
+        <h4 className="mb-0 text-center">
+          <i className="bi bi-box-seam me-2"></i>
+          Optimal Packaging Solution
+        </h4>
+      </Card.Header>
+      <Card.Body>
       
-      <div className="space-y-6">
+      <div className="mt-3">
         {Object.entries(groupedPackages).map(([productCode, allocations]) => (
-          <div key={productCode} className="bg-white rounded-lg p-4 shadow-sm">
-            <h4 className="font-medium text-gray-800 mb-3">
-              产品: {productCode}
-            </h4>
+          <Card key={productCode} className="mb-4 border-start border-4 border-start-info">
+            <Card.Body>
+              <h5 className="card-title mb-4">
+                <Badge bg="info" className="me-2">Product</Badge>
+                {productCode}
+              </h5>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Row className="g-3">
               {allocations.map((allocation, index) => (
-                <div key={index} className="border border-gray-200 rounded-lg p-3">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">
-                      {allocation.count}
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      个 {allocation.packageSize}件装
-                    </div>
-                    <div className="mt-1 text-sm font-medium text-gray-800">
-                      ¥{(allocation.packagePrice * allocation.count).toFixed(2)}
-                    </div>
-                  </div>
-                </div>
+                <Col md={4} key={index}>
+                  <Card className="text-center border-primary border-2 h-100">
+                    <Card.Body className="d-flex flex-column justify-content-center align-items-center py-4">
+                      <div className="display-4 fw-bold text-primary mb-2">
+                        {allocation.count}
+                      </div>
+                      <div className="text-muted mb-2">
+                        <i className="bi bi-box me-1"></i>
+                        {allocation.packageSize}-pack
+                      </div>
+                      <div className="fw-bold text-success fs-5">
+                        ${(allocation.packagePrice * allocation.count).toFixed(2)}
+                      </div>
+                    </Card.Body>
+                  </Card>
+                </Col>
               ))}
-            </div>
-          </div>
+            </Row>
+            </Card.Body>
+          </Card>
         ))}
         
-        <div className="border-t border-gray-200 pt-4">
-          <div className="flex justify-between items-center">
-            <span className="text-lg font-semibold text-gray-800">总计:</span>
-            <span className="text-2xl font-bold text-green-600">
-              ¥{totalAmount.toFixed(2)}
-            </span>
-          </div>
-        </div>
+        <Card className="border-dark border-2 bg-dark text-white mt-4">
+          <Card.Body>
+            <div className="d-flex justify-content-between align-items-center">
+              <h5 className="mb-0 fw-bold">TOTAL AMOUNT:</h5>
+              <h3 className="mb-0 fw-bold text-success">
+                ${totalAmount.toFixed(2)}
+              </h3>
+            </div>
+          </Card.Body>
+        </Card>
       </div>
-    </div>
+    </Card.Body>
+  </Card>
   );
 }
