@@ -50,7 +50,10 @@ public class PackagingService : IPackagingStrategy
 
         // 如果无法满足需求
         if (dp[quantity] == int.MaxValue)
-            return PackagingResult.Failure($"无法用现有包装规格满足 {quantity} 件的需求");
+        {
+            var availableSizes = string.Join(", ", packages.Select(p => $"{p.Size}件装"));
+            return PackagingResult.Failure($"无法用现有包装规格({availableSizes})满足 {quantity} 件的需求，请调整订购数量或联系客服");
+        }
 
         // 回溯构造解 - 优化版本
         var allocationDict = new Dictionary<int, int>();

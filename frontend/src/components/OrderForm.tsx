@@ -124,13 +124,31 @@ export default function OrderForm() {
                         <i className="bi bi-hash me-1"></i>
                         Quantity *
                       </Form.Label>
-                      <Form.Control
-                        type="number"
-                        min="1"
-                        value={item.quantity}
-                        onChange={(e) => handleItemChange(index, 'quantity', parseInt(e.target.value) || 0)}
-                        required
-                      />
+                      <div className="input-group">
+                        <Form.Control
+                          type="number"
+                          min="1"
+                          value={item.quantity}
+                          onChange={(e) => handleItemChange(index, 'quantity', parseInt(e.target.value) || 0)}
+                          required
+                        />
+                        <button 
+                          className="btn btn-outline-secondary dropdown-toggle" 
+                          type="button" 
+                          data-bs-toggle="dropdown" 
+                          aria-expanded="false"
+                        >
+                          建议
+                        </button>
+                        <ul className="dropdown-menu">
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 3)}>3件 (经济装)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 5)}>5件 (推荐装)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 9)}>9件 (家庭装)</button></li>
+                          <li><hr className="dropdown-divider" /></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 10)}>10件 (组合优惠)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 15)}>15件 (大量采购)</button></li>
+                        </ul>
+                      </div>
                     </Form.Group>
                   </Col>
                   

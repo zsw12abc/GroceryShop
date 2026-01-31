@@ -147,4 +147,25 @@ public class PackagingServiceTests
         result.IsSuccess.Should().BeTrue();
         result.TotalPackages.Should().BeLessOrEqualTo(5); // 应该能找到不超过5个包裹的解
     }
+
+    [Fact]
+    public void CalculateOptimalPackages_WithUnsolvableCase_ShouldReturnFailure()
+    {
+        // Arrange
+        var productCode = ProductCode.Create("CE");
+        var quantity = 4; // 4件商品，只有3,5,9件装，无法组合
+        var packages = new[]
+        {
+            PackageOption.Create(ProductCode.Create("CE"), 3, Money.Create(15)),
+            PackageOption.Create(ProductCode.Create("CE"), 5, Money.Create(20)),
+            PackageOption.Create(ProductCode.Create("CE"), 9, Money.Create(30))
+        };
+
+        // Act
+        var result = _packagingService.CalculateOptimalPackages(productCode, quantity, packages);
+
+        // Assert
+        result.IsSuccess.Should().BeFalse();
+        result.ErrorMessage.Should().Contain("无法用现有包装规格满足");
+    }
 }
