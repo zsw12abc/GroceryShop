@@ -207,6 +207,7 @@ export default function OrderForm() {
             variant="primary"
             type="submit"
             disabled={createOrderMutation.isPending}
+            form="order-form"
             className="flex-fill"
           >
             {createOrderMutation.isPending ? (
@@ -304,6 +305,6 @@ export default function OrderForm() {
           Order calculation failed: {(createOrderMutation.error as Error)?.message || 'Unknown error'}
         </Alert>
       )}
-  </Card>
-);
+    </Card>
+  );
 }
