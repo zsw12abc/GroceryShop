@@ -1,4 +1,5 @@
 import type { CreateOrderResponse } from '../services/api';
+import { Card, Badge, Row, Col } from 'react-bootstrap';
 
 interface PackageResultProps {
   result: CreateOrderResponse;
