@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { useProducts, useCreateOrder } from '../hooks/useOrder';
+import { OrderItem } from '../services/api';
 import PackageResult from './PackageResult';
-
-interface OrderItem {
-  productCode: string;
-  quantity: number;
-  unitPrice: number;
-}
 
 export default function OrderForm() {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([
