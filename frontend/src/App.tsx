@@ -19,7 +19,7 @@ function App() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              天机阁 / TIANJI
+              GroceryShop
             </h1>
             <p className="text-lg text-gray-600">
               智能包裹分配系统

@@ -1,4 +1,4 @@
-import { CreateOrderResponse } from '../services/api';
+import type { CreateOrderResponse } from '../services/api';
 
 interface PackageResultProps {
   result: CreateOrderResponse;

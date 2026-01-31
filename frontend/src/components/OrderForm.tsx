@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useProducts, useCreateOrder } from '../hooks/useOrder';
-import { OrderItem } from '../services/api';
+import type { OrderItem } from '../services/api';
 import PackageResult from './PackageResult';
 
 export default function OrderForm() {

@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiClient, Product, CreateOrderRequest, CreateOrderResponse } from '../services/api';
+import { apiClient } from '../services/api';
+import type { Product, CreateOrderRequest, CreateOrderResponse } from '../services/api';
 
 // 查询键常量
 export const QUERY_KEYS = {
