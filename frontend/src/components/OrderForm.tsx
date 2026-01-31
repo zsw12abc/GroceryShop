@@ -86,17 +86,20 @@ export default function OrderForm() {
   return (
     <Card className="border-0 shadow-sm mb-4">
       <Card.Body className="p-0">
-        <div className="scroll-container" style={{ 
-          maxHeight: 'calc(100vh - 250px)', 
-          overflowY: 'auto',
-          padding: '1.5rem'
-        }}>
-          <Form onSubmit={handleSubmit}>
-          <div className="mb-4">
-            <h3 className="card-title mb-4">
-              <i className="bi bi-cart-check me-2 text-primary"></i>
-              Order Details
-            </h3>
+        <Row className="g-0">
+          {/* Left Column - Order Details */}
+          <Col lg={6} className="border-end">
+            <div className="scroll-container" style={{ 
+              maxHeight: 'calc(100vh - 250px)', 
+              overflowY: 'auto',
+              padding: '1.5rem'
+            }}>
+              <Form id="order-form" onSubmit={handleSubmit}>
+              <div className="mb-4">
+                <h3 className="card-title mb-4">
+                  <i className="bi bi-cart-check me-2 text-primary"></i>
+                  Order Details
+                </h3>
           
           {orderItems.map((item, index) => (
             <Card key={index} className="mb-3 border-start border-4 border-start-primary shadow-sm">
@@ -225,19 +228,78 @@ export default function OrderForm() {
               </>
             )}
           </Button>
-        </div>
-      </Form>
-        </div>
+              </div>
+            </Form>
+            </div>
+          </Col>
+          
+          {/* Right Column - Optimal Packaging Solution */}
+          <Col lg={6}>
+            {createOrderMutation.isSuccess ? (
+              <div className="scroll-container" style={{ 
+                maxHeight: 'calc(100vh - 250px)', 
+                overflowY: 'auto',
+                padding: '1.5rem'
+              }}>
+                <PackageResult result={createOrderMutation.data} />
+              </div>
+            ) : (
+              <div className="d-flex flex-column justify-content-center align-items-center h-100 text-muted" style={{ minHeight: '400px' }}>
+                <i className="bi bi-box-seam display-1 mb-3"></i>
+                <h5 className="mb-2">Optimal Packaging Solution</h5>
+                <p className="text-center mb-0">
+                  Submit your order to see the optimal packaging solution<br/>
+                  and total cost calculation
+                </p>
+              </div>
+            )}
+          </Col>
+        </Row>
       </Card.Body>
-
-      {createOrderMutation.isSuccess && (
-        <div className="px-4 pb-4 border-top pt-4">
-          <PackageResult result={createOrderMutation.data} />
+      
+      {/* Action Buttons - Fixed at bottom */}
+      <div className="border-top p-4 bg-light">
+        <div className="d-flex flex-column flex-md-row gap-3">
+          <Button
+            variant="success"
+            onClick={handleAddItem}
+            className="flex-fill"
+          >
+            <i className="bi bi-plus-circle me-2"></i>
+            Add Product
+          </Button>
+          
+          <Button
+            variant="primary"
+            type="submit"
+            disabled={createOrderMutation.isPending}
+            form="order-form"
+            className="flex-fill"
+          >
+            {createOrderMutation.isPending ? (
+              <>
+                <Spinner
+                  as="span"
+                  animation="border"
+                  size="sm"
+                  role="status"
+                  aria-hidden="true"
+                  className="me-2"
+                />
+                Calculating...
+              </>
+            ) : (
+              <>
+                <i className="bi bi-calculator me-2"></i>
+                Calculate Optimal Packaging
+              </>
+            )}
+          </Button>
         </div>
-      )}
+      </div>
 
       {createOrderMutation.isError && (
-        <Alert variant="danger" className="mt-4 mb-0">
+        <Alert variant="danger" className="mb-0 rounded-0">
           <i className="bi bi-exclamation-triangle-fill me-2"></i>
           Order calculation failed: {(createOrderMutation.error as Error)?.message || 'Unknown error'}
         </Alert>
