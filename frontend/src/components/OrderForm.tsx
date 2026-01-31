@@ -85,8 +85,13 @@ export default function OrderForm() {
 
   return (
     <Card className="border-0 shadow-sm mb-4">
-      <Card.Body>
-        <Form onSubmit={handleSubmit}>
+      <Card.Body className="p-0">
+        <div className="scroll-container" style={{ 
+          maxHeight: 'calc(100vh - 250px)', 
+          overflowY: 'auto',
+          padding: '1.5rem'
+        }}>
+          <Form onSubmit={handleSubmit}>
           <div className="mb-4">
             <h3 className="card-title mb-4">
               <i className="bi bi-cart-check me-2 text-primary"></i>
@@ -138,15 +143,15 @@ export default function OrderForm() {
                           data-bs-toggle="dropdown" 
                           aria-expanded="false"
                         >
-                          建议
+                          Suggested
                         </button>
                         <ul className="dropdown-menu">
-                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 3)}>3件 (经济装)</button></li>
-                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 5)}>5件 (推荐装)</button></li>
-                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 9)}>9件 (家庭装)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 3)}>3 pcs (Economy Pack)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 5)}>5 pcs (Recommended)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 9)}>9 pcs (Family Pack)</button></li>
                           <li><hr className="dropdown-divider" /></li>
-                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 10)}>10件 (组合优惠)</button></li>
-                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 15)}>15件 (大量采购)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 10)}>10 pcs (Combo Deal)</button></li>
+                          <li><button className="dropdown-item" onClick={() => handleItemChange(index, 'quantity', 15)}>15 pcs (Bulk Purchase)</button></li>
                         </ul>
                       </div>
                     </Form.Group>
@@ -222,9 +227,11 @@ export default function OrderForm() {
           </Button>
         </div>
       </Form>
+        </div>
+      </Card.Body>
 
       {createOrderMutation.isSuccess && (
-        <div className="mt-5 pt-4 border-top">
+        <div className="px-4 pb-4 border-top pt-4">
           <PackageResult result={createOrderMutation.data} />
         </div>
       )}
@@ -235,7 +242,6 @@ export default function OrderForm() {
           Order calculation failed: {(createOrderMutation.error as Error)?.message || 'Unknown error'}
         </Alert>
       )}
-    </Card.Body>
   </Card>
 );
 }
