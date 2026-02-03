@@ -1,4 +1,4 @@
-# 天机阁 / TIANJI - 智能包裹分配系统
+# 智能包裹分配系统
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![.NET](https://img.shields.io/badge/.NET-9.0-blue)
